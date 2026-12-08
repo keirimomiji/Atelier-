@@ -2,7 +2,7 @@
 
 | Milestone | Status | Evidence required |
 | --- | --- | --- |
-| 1. Project infrastructure | In progress | Repository, project documentation, publication checks and a deployed site |
+| 1. Project infrastructure | Complete | Repository, project documentation, publication checks and a deployed site |
 | 2. Local model inference | Planned | Reproducible local baseline with runtime and memory measurements |
 | 3. Roblox Studio integration | Planned | Save and verify a change in a disposable Roblox fixture |
 | 4. Blender integration | Planned | Generate, inspect and verify an asset in a disposable Blender fixture |

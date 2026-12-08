@@ -44,7 +44,15 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--text); font: 1rem/1.65 var(--sans); }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--text) 2%, transparent) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 4px, color-mix(in srgb, var(--text) 1.6%, transparent) 4px 5px);
+  color: var(--text);
+  font: 1rem/1.65 var(--sans);
+}
 img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { color: var(--accent); }
