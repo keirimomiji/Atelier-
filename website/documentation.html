@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ATELIER research goals, proposed architecture, evaluation methodology and contribution guidance.">
+  <title>Documentation — ATELIER</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./" aria-label="ATELIER home"><span class="monogram" aria-hidden="true">A</span> ATELIER</a>
+      <nav aria-label="Main navigation">
+        <a href="./">Overview</a><a href="./#research">Research</a><a href="./#models">Models</a>
+        <a href="./#benchmarks">Benchmarks</a><a href="./#roadmap">Roadmap</a>
+        <a href="documentation.html" aria-current="page">Documentation</a>
+      </nav>
+      <div class="masthead-actions">
+        <a class="github" href="https://github.com/keirimomiji/Atelier-">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme" type="button" aria-label="Use dark theme" hidden><span aria-hidden="true">◐</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap doc-page" tabindex="-1">
+    <div class="doc-heading">
+      <div class="doc-copy">
+        <p class="eyebrow ruled">Research documentation</p>
+        <h1>Working notes</h1>
+        <p>The research hypothesis, proposed system, and criteria for the first Graphite 1 experiment.</p>
+      </div>
+      <figure>
+        <img src="assets/spatial-study.webp" width="960" height="1200" alt="A plaster cube frame on drafting paper beside a pencil and a pink petal.">
+        <figcaption>Spatial study in plaster</figcaption>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="On this page">
+      <a href="#goals">Goals</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a>
+      <a href="#limitations">Limitations</a><a href="#contributing">Contributing</a>
+    </nav>
+    <section class="doc-section" id="goals">
+      <h2>Goals</h2>
+      <p>ATELIER asks whether a small, specialized model running on consumer hardware can match or outperform a frontier general-purpose model on specific creative development tasks. Initial experiments will use Roblox Studio and Blender with Luau and Python.</p>
+      <p>Graphite 1, codenamed Ivory, is the first planned experiment. The current project provides research documentation, a roadmap and a publishing workflow.</p>
+    </section>
+    <section class="doc-section" id="architecture">
+      <h2>Proposed architecture</h2>
+      <ol>
+        <li>Record the checkpoint, license, quantization and inference settings.</li>
+        <li>Give the model a task brief and a known application state.</li>
+        <li>Use a Roblox Studio or Blender adapter to apply changes to an isolated fixture. Capture tool actions and artifacts.</li>
+        <li>Check the saved result with runtime tests and geometry assertions. Where relevant, capture renders for visual review.</li>
+        <li>Return bounded feedback for revision and save the final result with its run configuration.</li>
+      </ol>
+      <p>Start with explicit transforms and object data for spatial evaluation. Introduce image-based self-evaluation as a separate experiment. Model adapters, application adapters and verifiers will have independent interfaces.</p>
+    </section>
+    <section class="doc-section" id="evaluation">
+      <h2>Evaluation</h2>
+      <p>Proposed ATELIER Bench tasks will specify an initial artifact, a brief, a time budget and acceptance checks. Freeze tasks before comparison and split them by task family or source to keep closely related fixtures out of both training and evaluation.</p>
+      <ul>
+        <li>Compare the base local checkpoint, the same checkpoint with documentation and bounded repair, and a frontier baseline with equivalent tools and limits.</li>
+        <li>If an adapted local checkpoint is trained, compare it against its base checkpoint using the same runtime, quantization and tools.</li>
+        <li>Record per-task pass rates, invalid tool calls, retries, human interventions, end-to-end time and peak local RAM and VRAM. Log timeouts and failed runs.</li>
+        <li>Report visual judgments using a defined rubric, fixed views and blind review where practical. Preserve artifacts and run settings for reproduction.</li>
+      </ul>
+      <p><a href="https://github.com/keirimomiji/Atelier-/blob/main/benchmarks/README.md">Benchmark protocol on GitHub</a></p>
+    </section>
+    <section class="doc-section" id="limitations">
+      <h2>Limitations</h2>
+      <p>Consumer hardware spans many memory and compute budgets. Each report will identify the exact host, software versions and whether Roblox Studio or Blender was running alongside inference. A result supports claims about the tasks and conditions evaluated.</p>
+      <p>Work is at the infrastructure stage. Models, benchmark outcomes and automated application integrations are pending.</p>
+    </section>
+    <section class="doc-section" id="contributing">
+      <h2>Contributing</h2>
+      <p>Start with a reproducible task, source correction or infrastructure improvement. Include source and licensing information for datasets, weights, dependencies and assets. Keep held-out answer keys out of training corpora and development prompts.</p>
+      <p>Use GitHub no-reply attribution and run <code>npm test</code> before opening a pull request. For security reports, use the private reporting route described in the security policy.</p>
+      <p><a href="https://github.com/keirimomiji/Atelier-/blob/main/CONTRIBUTING.md">Contribution guide</a> · <a href="https://github.com/keirimomiji/Atelier-/blob/main/SECURITY.md">Security policy</a></p>
+    </section>
+  </main>
+  <footer class="footer doc-footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="./">ATELIER</a><p>Imagine. Construct. Refine.</p></div>
+      <div class="footer-links"><a href="./">Overview</a><a href="https://github.com/keirimomiji/Atelier-">GitHub ↗</a></div>
+    </div>
+  </footer>
+</body>
+</html>
